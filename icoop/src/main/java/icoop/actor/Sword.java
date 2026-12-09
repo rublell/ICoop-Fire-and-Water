@@ -18,10 +18,6 @@ public class Sword extends AreaEntity implements Interactor {
     private final SwordInteractionHandler handler;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
      * permet de créer une épée
      */
     public Sword(Area area, Orientation orientation, DiscreteCoordinates position) {
@@ -29,116 +25,66 @@ public class Sword extends AreaEntity implements Interactor {
         this.handler = new SwordInteractionHandler();
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return getCurrentMainCellCoordinates().getNeighbours();
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsCellInteraction() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsViewInteraction() {
         return false;
     }
 
     /**
-     *
-     * @return
-     * gère les interaction de l'épée
+     * gère les interactions de l'épée
      */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         other.acceptInteraction(handler, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void update(float deltaTime) {
         super.update(deltaTime);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
     /**
-     * class imbriquée qui gère les interactions de l'épée avec d'autres acteurs
+     * classe imbriquée qui gère les interactions de l'épée avec d'autres acteurs
      */
     private class SwordInteractionHandler implements ICoopInteractionVisitor {
 
         /**
-         *
-         * @param explosif
-         * @param isCellInteraction
-         * interaction qui fait que lorsque on tape une bombe avec l'épée elle s'active
+         * interaction qui fait que lorsqu'on frappe une bombe avec l'épée elle s'active
          */
         @Override
         public void interactWith(Explosif explosif, boolean isCellInteraction) {
@@ -148,10 +94,7 @@ public class Sword extends AreaEntity implements Interactor {
         }
 
         /**
-         *
-         * @param foe
-         * @param isCellInteraction
-         * permet a l'épée de faire des dégats a l'ennemi tete de mort
+         * permet à l'épée d'infliger des dégâts aux têtes de mort
          */
         @Override
         public void interactWith(Foe foe, boolean isCellInteraction){
@@ -161,10 +104,7 @@ public class Sword extends AreaEntity implements Interactor {
         }
 
         /**
-         *
-         * @param bomb
-         * @param isCellInteraction
-         * permet a l'épée de mettre des dégats au ennemi bombFoe
+         * permet à l'épée d'infliger des dégâts à BombFoe
          */
         @Override
         public void interactWith(BombFoe bomb, boolean isCellInteraction) {

@@ -25,15 +25,8 @@ public class ElementalWall extends Obstacle implements Interactable, Interactor,
     private Sprite[] sprites;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param name
-     * @param active
-     * @param element
      * permet de créer un mur élémentaire
-     * initialise les sprite des murs en fonctions de leur élément
+     * initialise les sprites des murs en fonction de leur élément
      */
     public ElementalWall(Area area, Orientation orientation, DiscreteCoordinates position, String name, Logic active, Element element) {
         super(area, orientation, position, name);
@@ -50,110 +43,59 @@ public class ElementalWall extends Obstacle implements Interactable, Interactor,
         }
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public Element getElement() {
         return element;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return List.of(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(position);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsCellInteraction() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsViewInteraction() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace(){
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable(){
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable(){
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         other.acceptInteraction(handler, isCellInteraction);
     }
 
     /**
-     *
      * @param canvas target, not null
-     * dessine les sprite des murs si ils sonr actifs
+     * dessine les sprites des murs s'ils sont actifs
      */
     @Override
     public void draw (Canvas canvas){
@@ -164,25 +106,20 @@ public class ElementalWall extends Obstacle implements Interactable, Interactor,
     }
 
     /**
-     *
-     * @return
-     * donne accés a la Logic des murs dans le behavior
+     * donne accès à la Logic des murs dans le behavior
      */
     public Logic getActiveLogic() {
         return active;
     }
 
     /**
-     * class imbriquée permettant de gérer les interactions des murs
+     * classe imbriquée permettant de gérer les interactions des murs
      */
     private class ElementalWallInteractionHandler implements ICoopInteractionVisitor{
 
         /**
-         *
-         * @param iCoopPlayer
-         * @param isCellInteraction
-         * permet de gérer les interaction entre acteurs
-         * permet si un joueur marche sur un mur actif de lui mettre des dégats
+         * permet de gérer les interactions entre acteurs
+         * permet si un joueur marche sur un mur actif de lui infliger des dégâts
          */
         @Override
         public void interactWith(ICoopPlayer iCoopPlayer, boolean isCellInteraction) {

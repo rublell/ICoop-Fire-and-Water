@@ -17,8 +17,7 @@ public abstract class ICoopArea extends Area {
     private final DialogHandler dialogHandler;
 
     /**
-     * la construction d'une Area prends en entree un DialogHandler qui va s'occuoper de l'affichage des dialog propre a chaque Area
-     * @param dialog
+     * la construction d'une Area prend en entrée un DialogHandler qui va s'occuper de l'affichage des dialogues propres à chaque aire
      */
     public ICoopArea(DialogHandler dialog){
         this.dialogHandler = dialog;
@@ -49,11 +48,7 @@ public abstract class ICoopArea extends Area {
     }
 
     /**
-     *
-     * @param position1
-     * @param position2
-     * @return
-     * Dans l'area, je définis le cameraScaleFactor en fonction de la position des deux joueurs et donc de la distance qui les sépare
+     * Dans l'aire, on définit le cameraScaleFactor en fonction de la position des deux joueurs et donc de la distance qui les sépare
      */
     public float setCameraScaleFactor(Vector position1, Vector position2){
         cameraScaleFactor = max(DEFAULT_SCALE_FACTOR, DEFAULT_SCALE_FACTOR * 0.75f + distance(position1, position2) / 2);
@@ -65,20 +60,13 @@ public abstract class ICoopArea extends Area {
     }
 
     /**
-     * permet de retounrner la distance entre deux joueurss pour set le ScaleFactor
-     * @param position1
-     * @param position2
-     * @return
+     * permet de retourner la distance entre deux joueurs pour régler le scaleFactor
      */
 
     public float distance(Vector position1, Vector position2){
         return position1.sub(position2).getLength();
     }
 
-    /**
-     *
-     * @return
-     */
     @Override
     public final float getCameraScaleFactor() {
         return cameraScaleFactor;
@@ -90,8 +78,7 @@ public abstract class ICoopArea extends Area {
     }
 
     /**
-     * permet d'afficher le dialog lorsque l'orb est colecte
-     * @param dialog
+     * permet d'afficher le dialogue lorsque l'orbe est collecté
      */
 
     public void publishOrb(Dialog dialog){
@@ -99,8 +86,7 @@ public abstract class ICoopArea extends Area {
     }
 
     /**
-     * permet d'afficher le dialog lorsque l'on rentre dans la porte du manoire
-     * @param dialog
+     * permet d'afficher le dialogue lorsque l'on entre dans la porte du manoir
      */
     public void publishWin(Dialog dialog){
         dialogHandler.publish(dialog);

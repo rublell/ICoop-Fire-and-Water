@@ -13,40 +13,24 @@ public abstract class ElementalItem extends ICoopCollectable implements Elementa
     private boolean collecte = false;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * permet de crée un item élémentaire
+     * permet de créer un item élémentaire
      */
     public ElementalItem(Area area, Orientation orientation, DiscreteCoordinates position) {
         super(area, orientation, position);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOn() {
         return isCollected();
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOff() {
         return !isCollected();
     }
 
     /**
-     *
-     * @param element
-     * permet de collecter un objet et le désenregistrer
+     * permet de collecter un objet et de le désenregistrer
      */
     public void collect(Element element) {
         if (element.equals(this.element)) {
@@ -57,29 +41,19 @@ public abstract class ElementalItem extends ICoopCollectable implements Elementa
     }
 
     /**
-     *
-     * @return
-     * permet de savoir si un objet a ete collecté
+     * permet de savoir si un objet a été collecté
      */
     @Override
     public boolean isCollected(){
         return collecte;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public boolean isViewInteractable(){
             return true;
         }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }

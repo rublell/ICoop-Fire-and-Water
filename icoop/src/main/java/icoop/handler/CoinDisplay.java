@@ -7,20 +7,20 @@ import ch.epfl.cs107.play.math.RegionOfInterest;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
-import static icoop.actor.coin.coinCount;
+import static icoop.actor.Coin.coinCount;
 
-public class coinDisplay implements Graphics {
+public class CoinDisplay implements Graphics {
 
     private final static int DEPTH = 2000;
     private final boolean flipped;
 
     /**
-     * c'est les dimensions de chaque chiffre dans l'imager digits
+     * dimensions de chaque chiffre dans l'image digits
      */
     private final static int DIGIT_WIDTH = 16;
     private final static int DIGIT_HEIGHT = 16;
 
-    public coinDisplay(boolean flipped) {
+    public CoinDisplay(boolean flipped) {
         this.flipped = flipped;
     }
 
@@ -41,7 +41,7 @@ public class coinDisplay implements Graphics {
             width = height * ratio;
 
         /**
-         * on decal pour l'avoir a la bonne position en haut de l'ecrant
+         * décalage pour l'afficher à la bonne position en haut de l'écran
          */
         float horizontalOffset = 2.5f;
 
@@ -51,7 +51,7 @@ public class coinDisplay implements Graphics {
         float spriteWidth = 2.0f;
         float spriteHeight = 1.0f;
         /**
-         * position du coinDisplay
+         * position du CoinDisplay
          */
         ImageGraphics coinIcon = new ImageGraphics(
                 ResourcePath.getSprite("icoop/coinsDisplay"),
@@ -63,8 +63,7 @@ public class coinDisplay implements Graphics {
         coinIcon.draw(canvas);
 
         /**affiche le nombre de pieces
-         *on est limite a 9 pieces
-         *
+         * le compteur est limité à 9 pièces
          */
         String coinString = String.valueOf(Math.min(coinCount, 9));
 
@@ -79,7 +78,7 @@ public class coinDisplay implements Graphics {
             int digitValue = Character.getNumericValue(digitChar);
 
             /**
-             * ici on calcule les coordonnes dans l'image digits
+             * calcul des coordonnées dans l'image digits
              * Colonne (1 à 4 par ligne)
              * Ligne (0 = 1-4, 1 = 5-8, etc.)
              * Cas particulier pour '0'

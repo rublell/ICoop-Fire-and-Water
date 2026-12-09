@@ -1,13 +1,11 @@
 package icoop.actor;
 
-import icoop.area.maps.FinalBoss;
 import icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
-import ch.epfl.cs107.play.engine.actor.Dialog;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.window.Canvas;
@@ -29,11 +27,6 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
     private boolean firstWin = true;
 
     /**
-     * @param area
-     * @param orientation
-     * @param position
-     * @param element
-     * @param MOVE_DURATION
      * @param speed         permet la création d'une boule de feu ou d'eau qui sort de la baguette
      */
     public StaffProjectile(Area area, Orientation orientation, DiscreteCoordinates position, Element element, int MOVE_DURATION, int speed) {
@@ -48,10 +41,10 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
 
     /**
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     *                  permet de géré en fonction de deltaTime :
-     *                  1. l'arret du projectille si il heurte certaine choses prédéfini
-     *                  2. de lancer les projectiles
-     *                  3. gérer l'animation en fonction de l'élément du joueur
+     *                  gère en fonction de deltaTime :
+     *                  1. l'arrêt du projectile s'il heurte certains obstacles prédéfinis
+     *                  2. le lancement des projectiles
+     *                  3. l'animation en fonction de l'élément du joueur
      */
     @Override
     public void update(float deltaTime) {
@@ -89,65 +82,41 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
         other.acceptInteraction(handler, isCellInteraction);
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return List.of(getCurrentMainCellCoordinates());
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return false;
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return false;
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean isViewInteractable() {
         return false;
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return List.of(getCurrentMainCellCoordinates());
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean wantsCellInteraction() {
         return true;
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean wantsViewInteraction() {
         return false;
@@ -155,7 +124,7 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
 
     /**
      * @param canvas target, not null
-     *               permet de dessiner les différentes animations du projectiles
+     *               permet de dessiner les différentes animations du projectile
      */
     @Override
     public void draw(Canvas canvas) {
@@ -166,21 +135,17 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
         }
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public Element getElement() {
         return this.element;
     }
 
     /**
-     * class imbriquée qui gère les interactions du projectile
+     * classe imbriquée qui gère les interactions du projectile
      */
     private class StaffProjectilleInteractionHandler implements ICoopInteractionVisitor {
 
         /**
-         * @param explosif
          * @param isCellInteraction permet au projectile lorsqu'il heurte une bombe de l'activée
          */
         @Override
@@ -192,7 +157,6 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
         }
 
         /**
-         * @param rock
          * @param isCellInteraction permet de casser seulement certains rochers mais pas tous
          */
         @Override
@@ -209,8 +173,7 @@ public class StaffProjectile extends Projectile implements Interactor, Elemental
     }
 
     /**
-     * @param bomb
-     * @param isCellInteraction permet de mettre des dégats a bombFoe
+     * @param isCellInteraction permet d'infliger des dégâts à BombFoe
      */
 
     public void interactWith(BombFoe bomb, boolean isCellInteraction) {

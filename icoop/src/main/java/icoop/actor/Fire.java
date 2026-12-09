@@ -19,12 +19,7 @@ public class Fire extends Projectile {
     private int speed;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param MOVE_DURATION
-     * permet de crée un projectile des tete de mort
+     * permet de créer le projectile des têtes de mort
      * initialise leur animation
      */
     public Fire(Area area, Orientation orientation, DiscreteCoordinates position,int MOVE_DURATION) {
@@ -36,9 +31,8 @@ public class Fire extends Projectile {
     }
 
     /**
-     *
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     * appel la methode qui lance les projectiles
+     * appelle la méthode qui lance les projectiles
      */
     @Override
     public void update(float deltaTime) {
@@ -49,98 +43,52 @@ public class Fire extends Projectile {
 
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         super.interactWith(other, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return List.of();
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
 
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return List.of(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsCellInteraction() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsViewInteraction() {
         return true;
     }
 
     /**
-     *
      * @param canvas target, not null
      * dessine l'animation de la boule de feu
      */
@@ -150,16 +98,13 @@ public class Fire extends Projectile {
     }
 
     /**
-     * class imbriquée qui gère les interactions des boules de feu
+     * classe imbriquée qui gère les interactions des boules de feu
      */
     private class FireInteractionHandler implements ICoopInteractionVisitor {
 
         /**
-         *
-         * @param player
-         * @param isCellInteraction
-         * si le joueur n'est pas immunisé il prend alors un dégqt de feu
-         * la boule de feu se stop lorsqu'elle touche le joueur
+         * si le joueur n'est pas immunisé il prend alors un dégât de feu
+         * la boule de feu s'arrête lorsqu'elle touche le joueur
          */
         @Override
         public void interactWith(ICoopPlayer player, boolean isCellInteraction) {

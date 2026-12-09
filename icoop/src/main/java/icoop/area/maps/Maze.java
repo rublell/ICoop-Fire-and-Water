@@ -35,7 +35,7 @@ public class Maze extends ICoopArea {
     }
 
     /**
-     * ici je register tout les acteurs presents sur la map avec leurs coordonnes et paramtres propres
+     * enregistre tous les acteurs présents sur la map avec leurs coordonnées et paramètres propres
      */
 
     protected void createArea() {

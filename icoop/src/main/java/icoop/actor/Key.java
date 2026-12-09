@@ -21,13 +21,8 @@ public class Key extends ElementalItem implements Logic, Interactable {
     private Sprite sprite;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param element
-     * permet de créer une cléf
-     * initialise le sprite des clef
+     * permet de créer une clé
+     * initialise le sprite des clés
      */
     public Key(Area area, Orientation orientation, DiscreteCoordinates position, Element element) {
         super(area, orientation, position);
@@ -42,9 +37,8 @@ public class Key extends ElementalItem implements Logic, Interactable {
     }
 
     /**
-     *
      * @param canvas target, not null
-     * permet de dessiner les clefs si elles n'ont pas été collectés
+     * permet de dessiner les clés si elles n'ont pas été collectées
      */
     @Override
     public void draw (Canvas canvas){
@@ -54,9 +48,7 @@ public class Key extends ElementalItem implements Logic, Interactable {
     }
 
     /**
-     *
-     * @param element
-     * permet de collecter les clefs et les desenregister
+     * permet de collecter les clés et les désenregistrer
      */
     @Override
     public void collect(Element element) {
@@ -69,90 +61,48 @@ public class Key extends ElementalItem implements Logic, Interactable {
     }
 
     /**
-     *
-     * @return
-     * permet de savoir si une clef a été collecté
+     * permet de savoir si une clé a été collectée
      */
     @Override
     public boolean isCollected(){
         return collected;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable(){
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOn() {
         return active;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOff() {
         return !active;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public Element getElement() {
         return element;

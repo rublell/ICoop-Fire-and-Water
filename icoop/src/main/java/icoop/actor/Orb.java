@@ -28,12 +28,7 @@ public class Orb extends ElementalItem implements Interactable {
     private OrbType orbType;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param element
-     * permet de créer un orb
+     * permet de créer un orbe
      * initialise l'animation des orbes
      */
     public Orb (Area area, Orientation orientation, DiscreteCoordinates position, Element element){
@@ -52,7 +47,6 @@ public class Orb extends ElementalItem implements Interactable {
     }
 
     /**
-     *
      * @param canvas target, not null
      * dessine les orbes
      */
@@ -60,11 +54,7 @@ public class Orb extends ElementalItem implements Interactable {
         animation.draw(canvas);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public Element getElement(){
         return element;
     }
@@ -87,9 +77,8 @@ public class Orb extends ElementalItem implements Interactable {
     }
 
     /**
-     *
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     * met l'animation a jour tous les deltaTime
+     * met l'animation à jour tous les deltaTime
      */
     @Override
     public void update(float deltaTime){
@@ -104,20 +93,13 @@ public class Orb extends ElementalItem implements Interactable {
         ((ICoopArea) getOwnerArea()).publishOrb(new Dialog(orbType.dialog));
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction) ;
     }
 
     /**
-     *
-     * @param element
-     * permet de collecter l'orb et de la désenregistrer
+     * permet de collecter l'orbe et de le désenregistrer
      */
     @Override
     public void collect(Element element) {

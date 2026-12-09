@@ -35,9 +35,7 @@ public final class Spawn extends ICoopArea {
     }
 
     /**
-     *
-     * @param deltaTime
-     *                  permet de faire afficher le dialogue lors du lancement duu jeux
+     *                  permet d'afficher le dialogue au lancement du jeu
      */
     @Override
     public void update(float deltaTime) {
@@ -52,17 +50,14 @@ public final class Spawn extends ICoopArea {
         return "Spawn";
     }
 
-    /**
-     *
-     * @return
-     */
+    @Override
     public List<DiscreteCoordinates> getPlayerSpawnPosition() {
         return spawnPosition;
 
     }
 
     /**
-     * ici je register tout les acteurs presents sur la map avec leurs coordonnes et paramtres propres
+     * enregistre tous les acteurs présents sur la map avec leurs coordonnées et paramètres propres
      */
 
     protected void createArea() {
@@ -88,11 +83,11 @@ public final class Spawn extends ICoopArea {
         registerActor(new Heart(this, Orientation.DOWN, new DiscreteCoordinates(11, 5)));
         registerActor(new Heart(this, Orientation.DOWN, new DiscreteCoordinates(10, 5)));
 
-        registerActor(new coin(this,Orientation.DOWN,new DiscreteCoordinates(5,7)));
-        registerActor(new coin(this,Orientation.DOWN,new DiscreteCoordinates(5,8)));
-        registerActor(new coin(this,Orientation.DOWN,new DiscreteCoordinates(5,9)));
-        registerActor(new coin(this,Orientation.DOWN,new DiscreteCoordinates(4,8)));
-        registerActor(new coin(this,Orientation.DOWN,new DiscreteCoordinates(4,9)));
+        registerActor(new Coin(this,Orientation.DOWN,new DiscreteCoordinates(5,7)));
+        registerActor(new Coin(this,Orientation.DOWN,new DiscreteCoordinates(5,8)));
+        registerActor(new Coin(this,Orientation.DOWN,new DiscreteCoordinates(5,9)));
+        registerActor(new Coin(this,Orientation.DOWN,new DiscreteCoordinates(4,8)));
+        registerActor(new Coin(this,Orientation.DOWN,new DiscreteCoordinates(4,9)));
 
     }
 }

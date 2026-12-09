@@ -22,7 +22,7 @@ import static icoop.actor.ICoopPlayer.PlayerState.IDLE;
 import static ch.epfl.cs107.play.math.Orientation.*;
 
 /**
- * A ICoopPlayer is a player for the ICoop game.
+ * Joueur du jeu ICoop.
  */
 public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor, DamageType, ICoopInteractionVisitor, Interactable, Inventory.Holder {
 
@@ -51,16 +51,8 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     private PlayerState currentState = IDLE;
 
     /**
-     *
-     * @param owner
-     * @param orientation
-     * @param coordinates
-     * @param spriteName
-     * @param element
-     * @param key
-     * @param game
      * permet de créer un joueur
-     * initialise l'animation du rond de l'inventaire dans les coin haut droit/gauche
+     * initialise l'animation du rond de l'inventaire dans les coins en haut à droite et à gauche
      * initialise l'item courant
      * initialise une animation
      */
@@ -85,24 +77,19 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     * enumère les différents états du joueur
+     * énumère les différents états du joueur
      */
     public enum PlayerState {
         IDLE, ATTACK_WITH_SWORD, ATTACK_WITH_STAFF
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public Element getElement() {
         return this.element;
     }
 
     /**
-     * on en a besoin dans le restArea
-     * @return
+     * utilisé dans restArea
      */
 
     public Health getHealth(){
@@ -110,18 +97,17 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     * l'update du joueur met a jour ses differents paramètres tous les deltaTime :
-     * 1. actualise l'animation des joueurs seulement si il se déplace ou qu'il est en mode attaque
+     * l'update du joueur met à jour ses différents paramètres tous les deltaTime :
+     * 1. actualise l'animation des joueurs seulement s'il se déplace ou qu'il est en mode attaque
      * 2. gère le timer de la bombe en le diminuant de 1 tous les deltaTime
      * 3. gère toutes les animations des joueurs en fonction :
      *                  - de son élément
-     *                  - si la touche d'attaque est préssée
-     *                  - qu'elle item courant il a
+     *                  - si la touche d'attaque est pressée
+     *                  - de l'item courant
      *                  - et si l'animation est terminée
      * 4. gère les déplacements du joueur
-     * 5. gère les changement d'item et leur utilisation
+     * 5. gère les changements d'item et leur utilisation
      */
     @Override
     public void update(float deltaTime) {
@@ -198,7 +184,6 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         if (hasKey() && getCurrentMainCellCoordinates().equals(new DiscreteCoordinates(6, 11))){
-            System.out.println("test");
             List<DiscreteCoordinates> otherCellManoir = List.of(new DiscreteCoordinates(6, 10));
             DiscreteCoordinates[] coordsManoir = {new DiscreteCoordinates(4, 4), new DiscreteCoordinates(4, 5)};
             getOwnerArea().registerActor(new Door(getOwnerArea(), DOWN, new DiscreteCoordinates(6, 11), "FinalBoss", Logic.TRUE, coordsManoir, otherCellManoir));
@@ -208,9 +193,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @param newName
-     * défini l'animation si le player est en mode IDLE
+     * définit l'animation si le joueur est en mode IDLE
      */
     public void updateAnimation(String newName) {
         this.name = newName;
@@ -221,11 +204,10 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
      * @param canvas target, not null
      * dessine le joueur et sa barre de vie
-     * si le joueur est immunisé alors il est dessiné une fois sur 4 pour crée un effet de clignottment
-     * affiche les rond en haut a gauche te droite
+     * si le joueur est immunisé alors il est dessiné une fois sur 4 pour créer un effet de clignotement
+     * affiche les ronds en haut à gauche et à droite
      */
     @Override
     public void draw(ch.epfl.cs107.play.window.Canvas canvas) {
@@ -240,8 +222,6 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @param state
      * permet de définir l'état actuel du joueur
      */
     public void setState(PlayerState state) {
@@ -249,7 +229,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     * permet de changer d'item courant en l'ajoutant ou enlevant d'une liste qui contient les item
+     * permet de changer d'item courant en l'ajoutant ou enlevant d'une liste qui contient les items
      * permet de faire une boucle dans les items pour passer du dernier au premier
      */
     public void switchItem() {
@@ -270,12 +250,11 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
 
     /**
      * permet l'utilisation d'un item
-     * l'item est register sur l'aire et ajouter a l'inventaire
-     * ensuite l'item courrant est modifié
+     * l'item est enregistré dans l'aire et ajouté à l'inventaire
+     * ensuite l'item courant est modifié
      */
     public void useItem() {
         if (currentItem == null) {
-            System.out.println("Aucun équipement sélectionné.");
             return;
         }
         switch (currentItem) {
@@ -326,7 +305,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
 
                 DiscreteCoordinates frontCell5 = getCurrentMainCellCoordinates().jump(getOrientation().toVector());
                 if (getOwnerArea().canEnterAreaCells(this, List.of(frontCell5)) && inventory.contains(ICoopItem.SWORD)) {
-                    arrow arr=new arrow(getOwnerArea(), getOrientation(), frontCell5,2);
+                    Arrow arr=new Arrow(getOwnerArea(), getOrientation(), frontCell5,2);
                     getOwnerArea().registerActor(arr);
 
                 }
@@ -334,11 +313,8 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
      * @param item (InventoryItem): the given object to check, may be null
-     * @return
-     * redéfinition de methode
-     * permet de voir si un item est dans inventaire
+     * permet de voir si un item est dans l'inventaire
      */
     @Override
     public boolean possess(InventoryItem item) {
@@ -346,10 +322,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @param keyboard
-     * @param keyBindings
-     * permet de gérer le changement d'item et leur utilisation avec les touches prédéfinie
+     * permet de gérer le changement d'item et leur utilisation avec les touches prédéfinies
      */
     public void itemHandler(Keyboard keyboard, KeyBindings.PlayerKeyBindings keyBindings) {
         if (keyboard.get(keyBindings.switchItem()).isPressed()) {
@@ -361,7 +334,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     * défninie les items dissponibles dés le début
+     * définit les items disponibles dès le début
      */
     public void addInitialItems() {
         inventory.addItem(ICoopItem.EXPLOSIVE, 2);
@@ -369,20 +342,16 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @return
-     * donne accès au gui a l'item courant
+     * donne au GUI l'accès à l'item courant
      */
     public ICoopItem getCurrentItem(){
         return currentItem;
     }
 
     /**
-     *
-     * @param damageType
-     * permet de géré la vie d"un joueur en modiant son niveau de vie en fonction du type de dégat qu'il prend
-     * en focntion de son element 
-     * en fonction de si l'orb a été récupéré
+     * permet de gérer la vie d'un joueur en modifiant son niveau de vie en fonction du type de dégât qu'il prend
+     * en fonction de son élément 
+     * en fonction de si l'orbe a été récupéré
      */
     public void recieveDamage(damageType damageType) {
         if (!isImmiune()) {
@@ -423,9 +392,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @return
-     * méthode qui détermine si le joueur doit etre immunisé
+     * méthode qui détermine si le joueur doit être immunisé
      */
     public boolean isImmiune() {
         if (immuneCounter <= 0) {
@@ -436,88 +403,46 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @return
      * boolean qui indique si le joueur a encore de la vie
      */
     public boolean isWeak() {
         return health.getHealthPoints() <= 0;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return true;
     }
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsCellInteraction() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsViewInteraction() {
         Keyboard keyboard = getOwnerArea().getKeyboard();
@@ -549,9 +474,6 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @param area
-     * @param position
      * permet d'enregistrer un joueur dans une aire
      */
     public void enterArea(Area area, DiscreteCoordinates position) {
@@ -578,11 +500,6 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         return doorPassed;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         other.acceptInteraction(handler, isCellInteraction);
@@ -605,23 +522,18 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
     }
 
     /**
-     *
-     * @return
-     * permet de savoir les clefs ont été récupérés (c'est "ou" et pas "et" mais ca ne change rien car pour quitter arena il faut les 2 clefs)
+     * permet de savoir si une clé a été récupérée (pour quitter l'arène il faut de toute façon les deux clés)
      */
     public boolean hasKey(){
         return inventory.contains(ICoopItem.FIRE_KEY) || inventory.contains(ICoopItem.WATER_KEY);
     }
 
     /**
-     * class imbriquée qui gère les interactions du joueur
+     * classe imbriquée qui gère les interactions du joueur
      */
     private class ICoopPlayerInteractionHandeler implements ICoopInteractionVisitor {
 
         /**
-         *
-         * @param door
-         * @param isCellInteraction
          * permet de passer une porte
          */
         @Override
@@ -631,11 +543,8 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         /**
-         *
-         * @param explosif
-         * @param isCellInteraction
-         * permet d'xploser une bombe si on l'active avec la touche prédefinie
-         * permet si on marche dessus de la collecter et de l'ajouter a l'inventaire
+         * permet d'exploser une bombe si on l'active avec la touche prédéfinie
+         * permet si on marche dessus de la collecter et de l'ajouter à l'inventaire
          */
         @Override
         public void interactWith(Explosif explosif, boolean isCellInteraction) {
@@ -653,11 +562,8 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         /**
-         *
-         * @param orb
-         * @param isCellInteraction
-         * permet de collecter l'orb de so élément
-         * permet d'affciher le dialogue de l'orb
+         * permet de collecter l'orbe de son élément
+         * permet d'afficher le dialogue de l'orbe
          */
         @Override
         public void interactWith(Orb orb, boolean isCellInteraction) {
@@ -669,9 +575,6 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         /**
-         *
-         * @param heart
-         * @param isCellInteraction
          * permet de collecter un coeur et regagner de la vie
          */
         @Override
@@ -681,10 +584,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         /**
-         *
-         * @param staff
-         * @param isCellInteraction
-         * permet de collecter les batons et les ajouter aux inventaires
+         * permet de collecter les bâtons et les ajouter aux inventaires
          */
         @Override
         public void interactWith(Staff staff, boolean isCellInteraction){
@@ -701,10 +601,7 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         /**
-         *
-         * @param key
-         * @param isCellInteraction
-         * permet de collecter les clefs et les ajouter a l'inventaire
+         * permet de collecter les clés et les ajouter à l'inventaire
          */
         @Override
         public void interactWith(Key key, boolean isCellInteraction){
@@ -718,13 +615,10 @@ public class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, I
         }
 
         /**
-         *
-         * @param piece
-         * @param isCellInteraction
          * permet de collecter les pièces
          */
         @Override
-        public void interactWith(coin piece, boolean isCellInteraction) {
+        public void interactWith(Coin piece, boolean isCellInteraction) {
             piece.collect();
         }
 

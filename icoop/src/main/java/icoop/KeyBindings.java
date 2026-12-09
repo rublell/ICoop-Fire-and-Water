@@ -3,13 +3,13 @@ package icoop;
 import static ch.epfl.cs107.play.window.Keyboard.*;
 
 /**
- * Interface KeyboardConfig
- * Definition of movement keys for both players, as well as other global actions in the game.
+ * Configuration du clavier.
+ * Touches de déplacement des deux joueurs et actions globales du jeu.
  */
 public final class KeyBindings {
 
     /**
-     * Keys used for the red player.
+     * Touches utilisées pour le joueur rouge.
      */
     public static final PlayerKeyBindings RED_PLAYER_KEY_BINDINGS = new PlayerKeyBindings(Z, Q, S, D, E, A);
 
@@ -18,15 +18,15 @@ public final class KeyBindings {
      */
     public static final PlayerKeyBindings BLUE_PLAYER_KEY_BINDINGS = new PlayerKeyBindings(I, J, K, L, U, O);
     /**
-     * Key to move on to the next dialogue.
+     * Touche pour passer au dialogue suivant.
      */
     public static final int NEXT_DIALOG = SPACE;
     /**
-     * Key to reset the game.
+     * Touche pour relancer le jeu.
      */
     public static final int RESET_GAME = R;
     /**
-     * Key to reset the area
+     * Touche pour relancer l'aire.
      */
     public static final int RESET_AREA = T;
 
@@ -35,7 +35,7 @@ public final class KeyBindings {
     }
 
     /**
-     * Keys used by the player
+     * Touches utilisées par un joueur.
      *
      * @param up         Pour le déplacement vers le haut
      * @param left       Pour le déplacement vers la gauche

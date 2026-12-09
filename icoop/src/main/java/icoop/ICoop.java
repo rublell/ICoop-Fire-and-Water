@@ -5,7 +5,7 @@ import icoop.area.*;
 import icoop.area.ArenaBehavior;
 import icoop.area.maps.*;
 import icoop.handler.DialogHandler;
-import icoop.handler.coinDisplay;
+import icoop.handler.CoinDisplay;
 import ch.epfl.cs107.play.areagame.AreaGame;
 import ch.epfl.cs107.play.engine.actor.Dialog;
 import ch.epfl.cs107.play.io.FileSystem;
@@ -26,10 +26,10 @@ public class ICoop extends AreaGame implements DialogHandler {
     private Dialog activeDialog;
     private boolean isDialogActive = false;
     private CenterOfMass centerOfMass;
-    private coinDisplay coindisplay;
+    private CoinDisplay coinDisplay;
 
     /**
-     * permet de créer les aires en tenant compte de leur dialoges respectifs
+     * permet de créer les aires en tenant compte de leurs dialogues respectifs
      */
     private void createAreas() {
         addArea(new OrbWay(this));
@@ -40,9 +40,7 @@ public class ICoop extends AreaGame implements DialogHandler {
     }
 
     /**
-     *
-     * @param dialog
-     * redefinie la methode qui permet a un dialogue d'apparaitre sur le jeu
+     * Redéfinit la méthode qui permet à un dialogue d'apparaître sur le jeu
      */
     @Override
     public void publish(Dialog dialog) {
@@ -62,21 +60,21 @@ public class ICoop extends AreaGame implements DialogHandler {
             createAreas();
             areaIndex = 0;
             initArea(areas[areaIndex]);
-            coindisplay = new coinDisplay(false);
+            coinDisplay = new CoinDisplay(false);
             return true;
         }
         return false;
     }
 
     /**
-     * redefinie la methode qui permet de faire apparaitre (dessiner) les dialoges et les pièces (extension)
+     * Dessine les dialogues et le compteur de pièces (extension).
      */
     @Override
     public void draw(){
         super.draw();
 
-        if (coindisplay != null) {
-            coindisplay.draw(getWindow());
+        if (coinDisplay != null) {
+            coinDisplay.draw(getWindow());
         }
 
         if (activeDialog != null && !activeDialog.isCompleted()){
@@ -85,13 +83,12 @@ public class ICoop extends AreaGame implements DialogHandler {
     }
 
     /**
-     *
      * @param deltatime elapsed time since last update, in seconds, non-negative
      * permet de gérer plusieurs choses (en fonction du temps --> deltaTime) :
-     * 1. gère le fait que la caméra recul lorsque les 2 players s'eloignent d'une distance plus grande que la taille de la map
-     * 2. permet de passer les dialog en appuyant sur espace
-     * 3. permet de relancer le jeu ou l'aire actuel avec R et T respectivement
-     * 4. permet le passage d'une map a une autre
+     * 1. gère le fait que la caméra recule lorsque les deux joueurs s'éloignent d'une distance plus grande que la taille de la map
+     * 2. permet de passer les dialogues en appuyant sur espace
+     * 3. permet de relancer le jeu ou l'aire actuelle avec R et T respectivement
+     * 4. permet le passage d'une map à une autre
      * 5. permet de relancer l'aire lorsqu'un joueur meurt
      */
     @Override
@@ -133,27 +130,19 @@ public class ICoop extends AreaGame implements DialogHandler {
 
     /**
      * Termine le jeu en libérant les ressources si nécessaire.
-     * Redéfinition de la méthode pour effectuer des actions de nettoyage à la fin du jeu.
      */
     @Override
     public void end() {
     }
 
-    /**
-     *
-     * @return
-     * redefinition de la methode getTitle
-     */
     @Override
     public String getTitle() {
         return "ICoop";
     }
 
     /**
-     *
-     * @param areaKey
-     * permet de créer une aire lorsque les joueur changent d'aire
-     * (dans le cas d'Arena utilise son behavior spécifique
+     * permet de créer une aire lorsque les joueurs changent d'aire
+     * (dans le cas d'Arena, utilise son behavior spécifique)
      * enregistre les joueurs dans la nouvelle aire
      * gère la caméra dans la nouvelle aire
      */
@@ -175,8 +164,8 @@ public class ICoop extends AreaGame implements DialogHandler {
     }
 
     /**
-     * change d'une aire a une autre en désenregistrant les joueurs de l'ancienne aire et les enregistrant dans la nouvelle
-     * gère l'index des aire grace a un string
+     * passe d'une aire à une autre en désenregistrant les joueurs de l'ancienne aire et les enregistrant dans la nouvelle
+     * gère l'index des aires grâce à une chaîne
      */
     private void switchArea(DiscreteCoordinates[] position) {
         player1.leaveArea();
@@ -218,7 +207,7 @@ public class ICoop extends AreaGame implements DialogHandler {
     }
 
     /**
-     * permet de relancer le jeu depuis le debut
+     * permet de relancer le jeu depuis le début
      */
     private void resetGame() {
         end();
@@ -229,7 +218,7 @@ public class ICoop extends AreaGame implements DialogHandler {
     }
 
     /**
-     * permet de relancer un aire a son départ
+     * permet de relancer une aire depuis son départ
      */
     private void resetArea() {
         ICoopArea currentArea = (ICoopArea) getCurrentArea();

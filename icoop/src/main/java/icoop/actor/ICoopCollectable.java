@@ -21,48 +21,28 @@ public abstract class ICoopCollectable extends CollectableAreaEntity {
         return Collections.singletonList(getCurrentMainCellCoordinates());
    }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace(){
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable(){
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable(){
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
     /**
-     * si un objet est collecté il est désenregistrer
+     * si un objet est collecté, il est désenregistré
      */
     @Override
     public void collect(){

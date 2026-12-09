@@ -3,16 +3,14 @@ package icoop.handler;
 import icoop.actor.*;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 /**
- * InteractionVisitor for the ICoop entities
+ * Visiteur d'interactions pour les entités d'ICoop.
  */
 
 public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
-    /// Add Interaction method with all non Abstract Interactable
+    // une méthode d'interaction par Interactable concret
 
     /**
-     * @param player
-     * @param isCellInteraction
-     * permet de gérer les interaction entre acteurs
+     * permet de gérer les interactions entre acteurs
      */
     default void interactWith(ICoopPlayer player, boolean isCellInteraction){}
     default void interactWith(Door door, boolean isCellInteraction) {}
@@ -25,7 +23,7 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     default void interactWith(Foe foe, boolean isCellInteraction){}
     default void interactWith(Key key, boolean isCellInteraction){}
     default void interactWith(BombFoe bomb, boolean isCellInteraction) {}
-    default void interactWith(darkLord lord, boolean isCellInteraction) {}
-    default void interactWith(coin piece, boolean isCellInteraction) {}
+    default void interactWith(DarkLord lord, boolean isCellInteraction) {}
+    default void interactWith(Coin piece, boolean isCellInteraction) {}
     default void interactWith(Bow bow, boolean isCellInteraction){}
 }

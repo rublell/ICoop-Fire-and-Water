@@ -1,7 +1,6 @@
 package icoop.actor;
 
 import icoop.area.maps.FinalBoss;
-import icoop.handler.DialogHandler;
 import icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.AreaEntity;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
@@ -27,10 +26,6 @@ public class FinalPressurePlate extends AreaEntity implements Interactor, Intera
     private PressurePlateInteractionHandler handler = new PressurePlateInteractionHandler();
     private boolean firstWin = true;
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
      * permet de créer une plaque de pression
      */
     public FinalPressurePlate(Area area, Orientation orientation, DiscreteCoordinates position){
@@ -52,9 +47,8 @@ public class FinalPressurePlate extends AreaEntity implements Interactor, Intera
     }
 
     /**
-     *
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     * permet une fois que le joueur ne marche plus sur la palque de pression de remettre l'objet qui a été modifié dans son état initiale
+     * permet une fois que le joueur ne marche plus sur la plaque de pression de remettre l'objet qui a été modifié dans son état initial
      */
     public void update(float deltaTime){
         if (signal && !(player.getCurrentMainCellCoordinates().equals(position))){
@@ -66,7 +60,6 @@ public class FinalPressurePlate extends AreaEntity implements Interactor, Intera
     }
 
     /**
-     *
      * @param canvas target, not null
      * permet de dessiner le sprite d'une plaque de pression
      */
@@ -74,126 +67,68 @@ public class FinalPressurePlate extends AreaEntity implements Interactor, Intera
         sprites[0].draw(canvas);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public  List<DiscreteCoordinates> getCurrentCells(){
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace(){
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable(){
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable(){
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOn(){
         return signal;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOff(){
         return !signal;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells(){
         return List.of(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsCellInteraction(){
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean wantsViewInteraction(){
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction);
     }
 
     /**
-     * class imbriquée qui permet de gérer les interactions avec les plaques de pressions
+     * classe imbriquée qui permet de gérer les interactions avec les plaques de pression
      */
     private class PressurePlateInteractionHandler implements ICoopInteractionVisitor{
 
         /**
-         *
-         * @param iCoopPlayer
-         * @param isCellInteraction
-         * permet lorsque le joueur marche sur la plaque de pression d'activer l'objet relié a la plaque
+         * permet lorsque le joueur marche sur la plaque de pression d'activer l'objet relié à la plaque
          */
         @Override
         public void interactWith(ICoopPlayer iCoopPlayer, boolean isCellInteraction){

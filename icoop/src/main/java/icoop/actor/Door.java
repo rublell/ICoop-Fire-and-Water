@@ -2,7 +2,6 @@ package icoop.actor;
 
 import icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.AreaEntity;
-import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -21,15 +20,7 @@ public class Door extends AreaEntity {
     private Key keyWater;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param cellPrincipale
-     * @param transit
-     * @param signal
-     * @param coordinates
-     * @param otherCell
-     * la porte depend d''un signal Logic qui dans le cas le plus courrant est TRUE, ca veut dire qu'on peut y acceder sans avoir besoin de clef
+     * la porte dépend d'un signal Logic qui, dans le cas le plus courant, vaut TRUE : on peut alors la franchir sans clé
      */
     public Door (Area area, Orientation orientation, DiscreteCoordinates cellPrincipale, String transit, Logic signal, DiscreteCoordinates[] coordinates, List<DiscreteCoordinates> otherCell) {
         super(area, orientation, cellPrincipale);
@@ -41,14 +32,7 @@ public class Door extends AreaEntity {
     }
 
     /**
-     * Cette deuxieme porte prend deux parametre en plus qui sont les clefs, c'est une porte accessible seulement lorsque les deux joueurs ont collecte leur clef
-     * @param area
-     * @param orientation
-     * @param cellPrincipale
-     * @param transit
-     * @param keyFire
-     * @param keyWater
-     * @param coordinates
+     * Cette deuxième porte prend en plus deux paramètres, les clés : elle n'est accessible que lorsque les deux joueurs ont collecté leur clé
      */
 
     public Door(Area area, Orientation orientation, DiscreteCoordinates cellPrincipale, String transit, Key keyFire, Key keyWater, DiscreteCoordinates[] coordinates) {
@@ -70,9 +54,8 @@ public class Door extends AreaEntity {
     }
 
     /**
-     * transiif est l'aire vers laquelle nos joueurs vont etre deplace
-     * Lorsque l'on construit la porte dans une map, on doit alors a chaque fois lui indiquer vers quelle aire elle transit
-     * @return
+     * transitif est l'aire vers laquelle nos joueurs vont être déplacés
+     * Lorsque l'on construit la porte dans une map, on doit à chaque fois lui indiquer vers quelle aire elle mène
      */
 
     public String getTransit(){
@@ -112,6 +95,4 @@ public class Door extends AreaEntity {
         }
     }
 
-    //
-    //        @Override
 }

@@ -20,10 +20,7 @@ public class Obstacle extends AreaEntity implements Interactable {
     private Sprite sprite;
 
     /**
-     * @param area
-     * @param orientation
-     * @param position
-     * @param name        permet de créer un obstale
+     * @param name        permet de créer un obstacle
      */
     public Obstacle(Area area, Orientation orientation, DiscreteCoordinates position, String name) {
         super(area, orientation, position);
@@ -35,48 +32,33 @@ public class Obstacle extends AreaEntity implements Interactable {
 
     /**
      * @param canvas target, not null
-     *               permet de dessiner les obsatcle
+     *               permet de dessiner les obstacles
      */
     @Override
     public void draw(Canvas canvas) {
         sprite.draw(canvas);
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return true;
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     * @return redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(position);
     }
 
-    /**
-     * @return redefinition de methode
-     */
     public boolean isViewInteractable() {
         return true;
     }

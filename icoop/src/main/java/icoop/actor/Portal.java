@@ -25,14 +25,8 @@ public class Portal extends AreaEntity implements Interactable, Logic {
     private Logic signal;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param keyFire
-     * @param keyWater
      * permet de dessiner le portail
-     * prend en entré les clefs (Logic) pour plus tard décidé si le portail doit se dessiner ou non
+     * prend en entrée les clés (Logic) pour décider ensuite si le portail doit se dessiner ou non
      */
     public Portal(Area area, Orientation orientation, DiscreteCoordinates position, Key keyFire, Key keyWater) {
         super(area, orientation, position);
@@ -50,9 +44,8 @@ public class Portal extends AreaEntity implements Interactable, Logic {
     }
 
     /**
-     *
      * @param canvas target, not null
-     * dessine le portail si il est actif
+     * dessine le portail s'il est actif
      */
     @Override
     public void draw(Canvas canvas) {
@@ -62,9 +55,8 @@ public class Portal extends AreaEntity implements Interactable, Logic {
     }
 
     /**
-     *
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     * définie si le portail est actif en fonction de si les 2 clefs ont été ramassés ou pas
+     * définit si le portail est actif selon que les deux clés ont été ramassées ou non
      */
     @Override
     public void update(float deltaTime){
@@ -72,51 +64,26 @@ public class Portal extends AreaEntity implements Interactable, Logic {
         super.update(deltaTime);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         if (activate) {
@@ -124,21 +91,11 @@ public class Portal extends AreaEntity implements Interactable, Logic {
         }
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOn() {
         return activate;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode de Logic
-     */
     @Override
     public boolean isOff() {
         return !activate;

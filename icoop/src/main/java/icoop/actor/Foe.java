@@ -27,12 +27,9 @@ public class Foe extends MovableAreaEntity implements ElementalEntity,Interactab
     private int lifeTime =10;
 
     /**
-     * une Foe est un MovableAreaEntity
-     * donc il appartient a une area, une orientation et une position
+     * un Foe est une MovableAreaEntity
+     * il a donc une aire, une orientation et une position
      * tout Foe a une animation lorsqu'il meurt
-     * @param area
-     * @param orientation
-     * @param position
      */
 
     public Foe(Area area, Orientation orientation, DiscreteCoordinates position ) {
@@ -44,9 +41,9 @@ public class Foe extends MovableAreaEntity implements ElementalEntity,Interactab
     }
 
     /**
-     * le update regarde si la vie est null
-     * lorsque la vie est null l'animation de deces se lance
-     * lrsqu'il recoit des degats il devient immun pendants un certain temps, puis il redeviens vulnerable
+     * le update regarde si la vie est nulle
+     * lorsque la vie est nulle l'animation de décès se lance
+     * lorsqu'il reçoit des dégâts il devient immunisé pendant un certain temps, puis il redevient vulnérable
      * @param deltaTime elapsed time since last update, in seconds, non-negative
      */
     @Override
@@ -67,8 +64,8 @@ public class Foe extends MovableAreaEntity implements ElementalEntity,Interactab
     }
 
     /**
-     * il defini l'acteur comme mort, donc ca lance l'animation de decet
-     * lorsrque l'animation est fini alors on desenregistre l'acteur
+     * définit l'acteur comme mort, ce qui lance l'animation de mort
+     * lorsque l'animation est finie alors on désenregistre l'acteur
      */
     public void die() {
         if(animationDead.isCompleted()) {
@@ -78,17 +75,15 @@ public class Foe extends MovableAreaEntity implements ElementalEntity,Interactab
     }
 
     /**
-     * permet de changer l'animation courrante des ennemies
+     * permet de changer l'animation courante des ennemis
      * notamment lorsqu'ils passent en mode protection par exemple
-     * @param animation
      */
     public void setAnimation(OrientedAnimation animation) {
         this.animation = animation;
     }
 
     /**
-     * permet de definir la bare de vie qui est reliee aux ennemies
-     * @param barreDeVie
+     * permet de définir la barre de vie qui est reliée aux ennemis
      */
     public void setBarreDeVie(Health barreDeVie) {
         this.healthPoints = barreDeVie;
@@ -157,12 +152,9 @@ public class Foe extends MovableAreaEntity implements ElementalEntity,Interactab
     }
 
     /**
-     * on fait appel a cette methode lorsque les ennemies recoivent des degats
-     * on verifie alors si l'ennemie est vulnerable ou non a l'element
-     * puis on enleve de la vie du nombre de degats indique
-     * @param degats
-     * @param element
-     * @param damageType
+     * on fait appel à cette méthode lorsque les ennemis reçoivent des dégâts
+     * on vérifie alors si l'ennemi est vulnérable ou non à l'élément
+     * puis on enlève de la vie du nombre de dégâts indiqué
      */
     public void damage (int degats, Element element, DamageType.damageType damageType){
         if(this.getElement() != element && !isImmun){

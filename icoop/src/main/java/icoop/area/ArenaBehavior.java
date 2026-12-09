@@ -10,10 +10,7 @@ import ch.epfl.cs107.play.window.Window;
 public class ArenaBehavior extends AreaBehavior {
 
     /**
-     *
-     * @param window
-     * @param name
-     * gère la création de l'Arena avec des pires particulière sur certaine cases
+     * gère la création de l'Arena avec des rochers particuliers sur certaines cases
      */
     public ArenaBehavior(Window window, String name) {
         super(window, name);
@@ -28,8 +25,8 @@ public class ArenaBehavior extends AreaBehavior {
     }
 
     /**
-     * gère les types de cellules en fonction de leutr couleur
-     * défini sur quelles cases ont peut marcher ou voler
+     * gère les types de cellules en fonction de leur couleur
+     * définit sur quelles cases on peut marcher ou voler
      */
     public enum ArenaCellType {
         NULL(0, false, false),
@@ -45,11 +42,7 @@ public class ArenaBehavior extends AreaBehavior {
         final boolean canFly;
 
         /**
-         *
-         * @param type
-         * @param canWalk
-         * @param canFly
-         *initialise les différents attributs de la class
+         * initialise les différents attributs de la classe
          */
         ArenaCellType(int type, boolean canWalk, boolean canFly) {
             this.type = type;
@@ -62,23 +55,22 @@ public class ArenaBehavior extends AreaBehavior {
                 if (ict.type == type)
                     return ict;
             }
-            System.out.println(type);
             return NULL;
         }
     }
 
     /**
-     * class imbriquée  qui gère lestypes de cellules de arena
+     * classe imbriquée qui gère les types de cellules de l'arène
      */
     public class ArenaCell extends Cell {
         private final ArenaCellType type;
 
         /**
-         * Default Tuto2Cell Constructor
+         * Constructeur par défaut d'une cellule.
          *
          * @param x    (int): x coordinate of the cell
          * @param y    (int): y coordinate of the cell
-         * @param type (EnigmeCellType), not null
+         * @param type (ArenaCellType), not null
          */
         public ArenaCell(int x, int y, ArenaCellType type) {
             super(x, y);
@@ -86,10 +78,7 @@ public class ArenaBehavior extends AreaBehavior {
         }
 
         /**
-         *
          * @param entity (Interactable), not null
-         * @return
-         * redefinition de methode
          */
         @Override
         protected boolean canLeave(Interactable entity) {
@@ -97,11 +86,9 @@ public class ArenaBehavior extends AreaBehavior {
         }
 
         /**
-         *
          * @param entity (Interactable), not null
-         * @return
-         * permet de gérer sur quelle case ont peut marcher
-         * ici sur quel rocher ont peu marcher une fois cassé
+         * permet de gérer sur quelles cases on peut marcher
+         * ici, sur quels rochers on peut marcher une fois cassés
          */
         @Override
         protected boolean canEnter(Interactable entity) {
@@ -122,41 +109,21 @@ public class ArenaBehavior extends AreaBehavior {
             return type.canWalk;
         }
 
-        /**
-         *
-         * @return
-         * redefinition de methode
-         */
         @Override
         public boolean takeCellSpace() {
             return false;
         }
 
-        /**
-         *
-         * @return
-         * redefinition de methode
-         */
         @Override
         public boolean isCellInteractable() {
             return true;
         }
 
-        /**
-         *
-         * @return
-         * redefinition de methode
-         */
         @Override
         public boolean isViewInteractable() {
             return false;
         }
 
-        /**
-         *
-         * @return
-         * redefinition de methode
-         */
         @Override
         public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
             ((ICoopInteractionVisitor)v).interactWith(this, isCellInteraction);

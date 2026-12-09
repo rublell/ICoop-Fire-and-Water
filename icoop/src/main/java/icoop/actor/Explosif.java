@@ -50,8 +50,8 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
     }
 
     /**
-     * l'explosif a trois animations, une courrante (bombe seuelement bleu) puis une animations lorsqu'on l'active et enfin losrqu'elle explose
-     * donc a chaque fois on dissine currentAnimation qui varie selon l'etat de la bombe
+     * l'explosif a trois animations, une courante (bombe bleue seule), une lorsqu'on l'active et enfin lorsqu'elle explose
+     * on dessine donc à chaque fois currentAnimation qui varie selon l'état de la bombe
      * @param canvas target, not null
      */
     public void draw(Canvas canvas) {
@@ -59,10 +59,10 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
     }
 
     /**
-     * la methode upadte depend de l'etat de la bombe
-     * Si elle a ete activee alors le "timeRemaining" diminue, pendants ce temos l'animation change
-     * lorsque le timer est <=0 alors la bombe inflige des degats au joueur et on lance l'explsion
-     * une fois que la bombe a explose et que l'animation d explosion est finie, alors on desenregistre la bombe
+     * la méthode update dépend de l'état de la bombe
+     * Si elle a été activée alors le "timeRemaining" diminue, pendant ce temps l'animation change
+     * lorsque le timer est <=0 alors la bombe inflige des dégâts au joueur et on lance l'explosion
+     * une fois que la bombe a explosé et que l'animation d'explosion est finie, alors on désenregistre la bombe
      * @param deltaTime elapsed time since last update, in seconds, non-negative
      */
 
@@ -73,7 +73,6 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
                 currentAnimation.update(deltaTime);
                 hasExplosed = true;
                 if (currentAnimation.isCompleted()) {
-                    System.out.println("end");
                     getOwnerArea().unregisterActor(this);
                 }
             } else {
@@ -91,15 +90,14 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
     }
 
     /**
-     * permet d'allumer ou non la bombe, on en a besoin plus tard pour bombfoe et epee
-     * @param signal
+     * permet d'allumer ou non la bombe, utilisé par BombFoe et l'épée
      */
     public void setSignal(Logic signal){
         this.signal = signal;
     }
 
     /**
-     * methode qui permet d'activé la bombe (utilisé dans les interactions d'autres class)
+     * active la bombe (utilisé dans les interactions d'autres classes)
      */
     public void isActivated() {
         if (!isCollected) {
@@ -137,7 +135,7 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
     }
 
     /**
-     * lorsque le timer de la bombe est a 0, alors on set l'animation courrante a celle de l'explosion
+     * lorsque le timer de la bombe atteint 0, l'animation courante devient celle de l'explosion
      */
     public void triggerExplosion() {
         isExplosionTriggered = true;
@@ -165,8 +163,7 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
     }
 
     /**
-     * nous permet de voir l'etat d'explosion de la bombe, lorsque ca renvoie True c'est a ce moment qque l'on inflige des degats aux acteurs
-     * @return
+     * nous permet de voir l'état d'explosion de la bombe, c'est lorsqu'elle renvoie true que l'on inflige des dégâts aux acteurs
      */
 
     public boolean hasExploded(){
@@ -174,14 +171,12 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
     }
 
     /**
-     * on gere les interactions qu'une bombe fait subir aux acteurs
+     * gère les interactions qu'une bombe fait subir aux acteurs
      */
     private class ExplosifInteractionHandler implements ICoopInteractionVisitor {
 
         /**
-         * la bombe est capable de detruire un rochers et donc de le faire disparaitre
-         * @param rock
-         * @param isCellInteraction
+         * la bombe est capable de détruire un rocher et donc de le faire disparaître
          */
         public void interactWith(Rock rock, boolean isCellInteraction) {
             if (isExplosionTriggered) {
@@ -191,9 +186,7 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
         }
 
         /**
-         * la bombe est capable d'infliger des degats de typ explosif aux joueurs
-         * @param player
-         * @param isCellInteraction
+         * la bombe est capable d'infliger des dégâts de type explosif aux joueurs
          */
         public void interactWith(ICoopPlayer player, boolean isCellInteraction) {
             if (damagePlayer) {
@@ -203,8 +196,6 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
 
         /**
          * La bombe est capable de détruire des ElementalWalls lorsqu'elle interagit avec eux
-         * @param elementalWall
-         * @param isCellInteraction
          */
         @Override
         public void interactWith(ElementalWall elementalWall, boolean isCellInteraction){
@@ -214,9 +205,7 @@ public class Explosif extends ICoopCollectable implements Interactor, Interactab
         }
 
         /**
-         * la bombe est capable d'infliger des degats de type explosif  aux hellskulls
-         * @param foe
-         * @param isCellInteraction
+         * la bombe est capable d'infliger des dégâts de type explosif aux HellSkulls
          */
         @Override
         public void interactWith(Foe foe, boolean isCellInteraction){

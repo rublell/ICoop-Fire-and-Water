@@ -20,13 +20,9 @@ public class Bow extends ElementalItem implements Interactable {
     private final int ANIMATION_DURATION = 24;
 
     /**
-     * extension
+     * (extension)
      * un arc que l'on doit ramasser et qui se met dans notre inventaire
-     * ce comporte simplement comme un objet collectable
-     * @param area
-     * @param orientation
-     * @param position
-     * @param name
+     * se comporte simplement comme un objet collectable
      */
     public Bow(Area area, Orientation orientation, DiscreteCoordinates position, String name) {
         super(area, orientation, position);

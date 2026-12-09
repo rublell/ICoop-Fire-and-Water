@@ -29,7 +29,7 @@ public final class ICoopBehavior extends AreaBehavior {
     }
 
     /**
-     * Enumération représentant les différents types de cellules du jeu ICoop.
+     * Énumération représentant les différents types de cellules du jeu ICoop.
      */
     public enum ICoopCellType {
         //https://stackoverflow.com/questions/25761438/understanding-bufferedimage-getrgb-output-values
@@ -69,24 +69,24 @@ public final class ICoopBehavior extends AreaBehavior {
                 if (ict.type == type)
                     return ict;
             }
-            // When you add a new color, you can print the int value here before assign it to a type
+            // Pour ajouter une couleur, afficher ici sa valeur entière avant de l'associer à un type
             return NULL;
         }
     }
 
     /**
-     * Cell adapted to the Tuto2 game
+     * Cellule adaptée au jeu ICoop.
      */
     public class ICoopCell extends Cell implements Interactable {
 
         private final ICoopCellType type;
 
         /**
-         * Default Tuto2Cell Constructor
+         * Constructeur par défaut d'une cellule.
          *
          * @param x    (int): x coordinate of the cell
          * @param y    (int): y coordinate of the cell
-         * @param type (EnigmeCellType), not null
+         * @param type (ICoopCellType), not null
          */
         public ICoopCell(int x, int y, ICoopCellType type) {
             super(x, y);

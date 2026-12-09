@@ -41,8 +41,8 @@ public class HellSkull extends Foe implements Interactor, Interactable, Elementa
     }
 
     /**
-     * on genere de maniere random un intervalle de temps
-     * ensuite cet intervalle decroit et lorsqu'il est <=0 alors il genere une flammes qui part de sa positon actuelle
+     * on génère aléatoirement un intervalle de temps
+     * ensuite cet intervalle décroît et lorsqu'il est <=0 alors il génère une flamme qui part de sa position actuelle
      * @param deltaTime elapsed time since last update, in seconds, non-negative
      */
 
@@ -89,11 +89,9 @@ public class HellSkull extends Foe implements Interactor, Interactable, Elementa
     private class SkullInteractionHandler implements ICoopInteractionVisitor {
 
         /**
-         *  on gere les interactions de HellSkull
-         *  lorsqu'il a une interaction avec un player il lui inflige des degats
-         * @param player
-         * @param isCellInteraction
-         * permet de gérer les interaction entre acteurs
+         *  gère les interactions de HellSkull
+         *  lorsqu'il interagit avec un joueur, il lui inflige des dégâts
+         * permet de gérer les interactions entre acteurs
          */
 
         public void interactWith(ICoopPlayer player, boolean isCellInteraction) {

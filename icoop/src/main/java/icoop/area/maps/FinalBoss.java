@@ -4,17 +4,11 @@ import icoop.actor.*;
 import icoop.area.ICoopArea;
 import icoop.handler.DialogHandler;
 import ch.epfl.cs107.play.engine.actor.Background;
-import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
-import ch.epfl.cs107.play.signal.logic.Logic;
-import ch.epfl.cs107.play.signal.logic.Not;
 
 import java.util.List;
 
-import static icoop.actor.ElementalEntity.Element.FIRE;
-import static icoop.actor.ElementalEntity.Element.WATER;
-import static ch.epfl.cs107.play.io.ResourcePath.getBehavior;
 
 public class FinalBoss extends ICoopArea {
 
@@ -36,12 +30,12 @@ public class FinalBoss extends ICoopArea {
     }
 
     /**
-     * ici je register tout les acteurs presents sur la map avec leurs coordonnes et paramtres propres
+     * enregistre tous les acteurs présents sur la map avec leurs coordonnées et paramètres propres
      */
     protected void createArea() {
         registerActor(new Background(this));
 
-        registerActor(new darkLord(this, Orientation.DOWN, new DiscreteCoordinates(10, 10)));
+        registerActor(new DarkLord(this, Orientation.DOWN, new DiscreteCoordinates(10, 10)));
 
         registerActor(new Heart(this, Orientation.DOWN, new DiscreteCoordinates(3, 3)));
         registerActor(new Heart(this, Orientation.DOWN, new DiscreteCoordinates(3, 16)));

@@ -39,10 +39,8 @@ public class Play {
 			// Démarre la lecture de la musique de fond en boucle
 			clip.loop(Clip.LOOP_CONTINUOUSLY);
 			clip.start();
-			System.out.println("Musique de fond lancée !");
 		} catch (Exception e) {
-			System.out.println("Erreur lors de la lecture de la musique : " + e.getMessage());
-			e.printStackTrace();
+			System.err.println("Musique de fond indisponible : " + e.getMessage());
 		}
 	}
 

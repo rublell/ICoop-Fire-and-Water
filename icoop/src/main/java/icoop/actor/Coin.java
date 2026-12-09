@@ -12,7 +12,7 @@ import ch.epfl.cs107.play.window.Canvas;
 import java.util.Collections;
 import java.util.List;
 
-public class coin extends ICoopCollectable implements Interactable {
+public class Coin extends ICoopCollectable implements Interactable {
 
     private Animation animation;
     private final int ANIMATION_DURATION = 24;
@@ -20,15 +20,12 @@ public class coin extends ICoopCollectable implements Interactable {
     public static int coinCount = 0;
 
     /**
-     * coin est une extension
-     * c'est un objet collectable animme
-     * il y a un compteur qui affiche le nobre courrant de piece
-     * @param area
-     * @param orientation
-     * @param position
+     * (extension)
+     * c'est un objet collectable animé
+     * il y a un compteur qui affiche le nombre courant de pièces
      */
 
-    public coin(Area area, Orientation orientation, DiscreteCoordinates position) {
+    public Coin(Area area, Orientation orientation, DiscreteCoordinates position) {
         super(area, orientation, position);
         this.animation = new Animation("icoop/coin", 4, 1, 1, this, 16, 16, ANIMATION_DURATION / 4, true);
     }
@@ -47,7 +44,7 @@ public class coin extends ICoopCollectable implements Interactable {
     }
 
     /**
-     * a chque fois que l'on collecet ca incremente le compteur de pieces
+     * à chaque collecte, le compteur de pièces est incrémenté
      */
     @Override
     public void collect() {

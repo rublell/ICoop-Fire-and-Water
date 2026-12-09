@@ -2,7 +2,6 @@ package icoop.actor;
 
 import icoop.actor.*;
 import icoop.handler.ICoopInteractionVisitor;
-import icoop.handler.ICoopItem;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.area.Area;
@@ -10,13 +9,12 @@ import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
-import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.Collections;
 import java.util.List;
 
-public class arrow extends Projectile implements Interactor {
+public class Arrow extends Projectile implements Interactor {
 
     private final Animation arrowAnimation;
     private final int MOVE_DURATION;
@@ -24,14 +22,10 @@ public class arrow extends Projectile implements Interactor {
     private final int MaxDist = 6;
 
     /**
-     * extension
-     * les fleches sont faites de 4 animations differentes en fonction de l'orientation courrante du joueur
-     * @param area
-     * @param orientation
-     * @param position
-     * @param moveDuration
+     * (extension)
+     * les flèches sont faites de 4 animations différentes en fonction de l'orientation courante du joueur
      */
-    public arrow(Area area, Orientation orientation, DiscreteCoordinates position, int moveDuration) {
+    public Arrow(Area area, Orientation orientation, DiscreteCoordinates position, int moveDuration) {
         super(area, orientation, position, moveDuration);
 
         this.MOVE_DURATION = moveDuration;
@@ -141,8 +135,8 @@ public class arrow extends Projectile implements Interactor {
     private class ArrowInteractionHandler implements ICoopInteractionVisitor {
 
         @Override
-        public void interactWith(darkLord lord, boolean isCellInteraction) {
-            if (lord instanceof darkLord dark) {
+        public void interactWith(DarkLord lord, boolean isCellInteraction) {
+            if (lord instanceof DarkLord dark) {
                 dark.damage(1, ElementalEntity.Element.FIRE, DamageType.damageType.PHYSIQUE);
             }
         }

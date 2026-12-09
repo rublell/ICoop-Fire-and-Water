@@ -26,13 +26,8 @@ public class Staff extends ElementalItem implements ElementalEntity, Interactabl
     private Animation animation;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param element
-     * permet de créer les batons en fonction de l'élément du baton
-     * initialise leur animations
+     * permet de créer les bâtons en fonction de leur élément
+     * initialise leurs animations
      */
     public Staff(Area area, Orientation orientation, DiscreteCoordinates position, Element element) {
         super(area, orientation, position);
@@ -53,9 +48,8 @@ public class Staff extends ElementalItem implements ElementalEntity, Interactabl
     }
 
     /**
-     *
      * @param deltaTime elapsed time since last update, in seconds, non-negative
-     * permet a l'animation d'etre animé en fonction du temps
+     * met à jour l'animation en fonction du temps
      */
     @Override
     public void update(float deltaTime) {
@@ -65,36 +59,25 @@ public class Staff extends ElementalItem implements ElementalEntity, Interactabl
     }
 
     /**
-     *
      * @param canvas target, not null
-     * permet aux batons de s'afficher, detre dessiné
+     * dessine les bâtons
      */
     @Override
     public void draw(Canvas canvas) {
         animation.draw(canvas);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return List.of(getCurrentMainCellCoordinates());
     }
 
         /**
-     * permet aux batons detre collecté et enleve de la map
+     * permet aux bâtons d'être collectés et retirés de la map
      */
     @Override
     public void collect() {
@@ -102,51 +85,26 @@ public class Staff extends ElementalItem implements ElementalEntity, Interactabl
         getOwnerArea().unregisterActor(this);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean takeCellSpace() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public boolean isViewInteractable() {
         return false;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
     @Override
     public Element getElement() {
         return element;

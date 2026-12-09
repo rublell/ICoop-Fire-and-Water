@@ -13,7 +13,6 @@ import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Transform;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.math.random.RandomGenerator;
-import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,12 +22,12 @@ import java.util.List;
 import static ch.epfl.cs107.play.math.Orientation.*;
 import static ch.epfl.cs107.play.math.Orientation.LEFT;
 
-public class darkLord extends Foe implements Interactor, Interactable, DialogHandler {
+public class DarkLord extends Foe implements Interactor, Interactable, DialogHandler {
 
     private final DarkLordInteractionHandler handler = new DarkLordInteractionHandler();
     private OrientedAnimation animation;
-    private OrientedAnimation NormalAnimation;
-    private OrientedAnimation FireAnimation;
+    private OrientedAnimation normalAnimation;
+    private OrientedAnimation fireAnimation;
     private final Vector anchor = new Vector(-0.5f, 0);
     private final Orientation[] orders = {UP, LEFT, DOWN, RIGHT};
     private ICoopPlayer currentTarget;
@@ -45,21 +44,18 @@ public class darkLord extends Foe implements Interactor, Interactable, DialogHan
     private int FireTime =20;
 
     /**
-     * darkLord est une extension
-     * c'est un bossqui se deplace de maniere aleatoire et lorsque un joueur est dans son chanps de vision il va envoyer une projectile de type flammes
-     * il met a jour son animation losqu'il attque
-     * @param area
-     * @param orientation
-     * @param position
+     * (extension)
+     * c'est un boss qui se déplace de manière aléatoire et lorsqu'un joueur est dans son champ de vision, il envoie un projectile de flammes
+     * il met à jour son animation lorsqu'il attaque
      */
 
-    public darkLord(Area area, Orientation orientation, DiscreteCoordinates position) {
+    public DarkLord(Area area, Orientation orientation, DiscreteCoordinates position) {
         super(area, orientation, position);
-        NormalAnimation = new OrientedAnimation("icoop/darkLord", ANIMATION_DURATION / 3, this, anchor, orders, 3, 2, 2, 32, 32, true);
-        FireAnimation = new OrientedAnimation("icoop/darkLord.spell", ANIMATION_DURATION / 3, this, anchor, orders, 3, 2, 2, 32, 32, true);
+        normalAnimation = new OrientedAnimation("icoop/darkLord", ANIMATION_DURATION / 3, this, anchor, orders, 3, 2, 2, 32, 32, true);
+        fireAnimation = new OrientedAnimation("icoop/darkLord.spell", ANIMATION_DURATION / 3, this, anchor, orders, 3, 2, 2, 32, 32, true);
 
         this.element=Element.PHYSIQUE;
-        this.animation = NormalAnimation;
+        this.animation = normalAnimation;
         this.orientation = orientation;
 
         this.setAnimation(animation);
@@ -68,15 +64,14 @@ public class darkLord extends Foe implements Interactor, Interactable, DialogHan
     }
 
     /**
-     * recupere l'oreintation actulle du darkLord pour encoyer la flammes dans la meme orientation
-     * @return
+     * récupère l'orientation actuelle du DarkLord pour envoyer les flammes dans la même orientation
      */
     public Orientation getCurrentOrientation() {
         return super.getOrientation();
     }
 
     /**
-     * meme randomMove que BombFoe
+     * même randomMove que BombFoe
      */
     private void performRandomMovement() {
         if (RandomGenerator.getInstance().nextDouble() <= ORIENTATION_CHANGE_PROBABILITY) {
@@ -121,13 +116,13 @@ public class darkLord extends Foe implements Interactor, Interactable, DialogHan
                 currentState=State.FEUX;
 
             case FEUX:
-                animation = FireAnimation;
+                animation = fireAnimation;
                 setAnimation(animation);
                 animation.update(deltaTime);
                 FireTime--;
 
                 if (FireTime <= 0) {
-                    animation = NormalAnimation;
+                    animation = normalAnimation;
                     setAnimation(animation);
                     currentState = State.IDLE;
                     animation.update(deltaTime);
@@ -144,10 +139,9 @@ public class darkLord extends Foe implements Interactor, Interactable, DialogHan
     }
 
     /**
-     * meme methode que dans bombFoe qui permet de Retourne la liste des coordonnées représentant le champ de vision de l'objet
-     *  * en fonction de son état actuel et de son orientation.
-     *  sauf que il a un champ de vision plus large
-     * @return
+     * comme dans BombFoe, retourne la liste des coordonnées représentant le champ de vision de l'objet
+     * en fonction de son état actuel et de son orientation,
+     *  mais avec un champ de vision plus large
      */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
@@ -197,7 +191,7 @@ public class darkLord extends Foe implements Interactor, Interactable, DialogHan
 
     /**
      * Gère l'interaction entre le DarkLord et un joueur. Si l'état du DarkLord est "IDLE" ou "ATTACK",
-     * il passe à l'état "ATTACK", met à jour l'animation à "NormalAnimation", et définit la cible du joueur.
+     * il passe à l'état "ATTACK", met à jour l'animation à "normalAnimation", et définit la cible du joueur.
      *
      *  player: Le joueur avec lequel le DarkLord interagit.
      *  isCellInteraction :Indique si l'interaction a lieu sur une cellule spécifique.
@@ -205,9 +199,9 @@ public class darkLord extends Foe implements Interactor, Interactable, DialogHan
 
     private class DarkLordInteractionHandler implements ICoopInteractionVisitor {
         public void interactWith(ICoopPlayer player, boolean isCellInteraction) {
-            if (darkLord.this.currentState == State.IDLE || darkLord.this.currentState == State.ATTACK) {
-                darkLord.this.currentState = State.ATTACK;
-                animation = NormalAnimation;
+            if (DarkLord.this.currentState == State.IDLE || DarkLord.this.currentState == State.ATTACK) {
+                DarkLord.this.currentState = State.ATTACK;
+                animation = normalAnimation;
 
                 player = currentTarget;
             }

@@ -17,12 +17,7 @@ public class Rock extends Obstacle implements Interactable {
     private Sprite sprite;
 
     /**
-     *
-     * @param area
-     * @param orientation
-     * @param position
-     * @param name
-     * permet la crétion de rochers
+     * permet la création de rochers
      * initialise leur sprite
      */
     public Rock(Area area, Orientation orientation, DiscreteCoordinates position, String name) {
@@ -32,7 +27,6 @@ public class Rock extends Obstacle implements Interactable {
     }
 
     /**
-     *
      * @param canvas target, not null
      * permet de faire afficher le dessin des rochers
      */
@@ -44,46 +38,30 @@ public class Rock extends Obstacle implements Interactable {
     }
 
     /**
-     *
-     * @return
-     * permet l'accèes au string de la pière
+     * permet l'accès au nom de la pierre
      */
     public String getName(){
         return name;
     }
 
     /**
-     *
-     * @param exp
-     * permet de savoir si un rocher a été detruit
+     * permet de savoir si un rocher a été détruit
      */
     public void isDestroyed(boolean exp) {
         destruction = exp;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public boolean isCellInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public boolean isViewInteractable() {
         return true;
     }
 
-    /**
-     *
-     * @return
-     * redefinition de methode
-     */
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }

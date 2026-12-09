@@ -40,7 +40,7 @@ public class BombFoe extends Foe implements Interactor, Interactable {
     private final Orientation[] orders = {DOWN, RIGHT, UP, LEFT};
 
     /**
-     * type enum des differents etats d'un bombFoe
+     * états possibles d'un BombFoe
      */
     private enum State {IDLE, ATTACK, PROTECTING}
     private State currentState = State.IDLE;
@@ -162,7 +162,7 @@ public class BombFoe extends Foe implements Interactor, Interactable {
      *
      *     Changement d'orientation : Avec une probabilité définie par `PROBABILITY_OF_CHANGE`,
      *     l'orientation actuelle est modifiée pour une orientation différente choisie aléatoirement parmi les orientations disponibles.
-     *  Déplacement :Une fois l'orientation mise à jour (ou non), l'objet effectue un déplacement
+     *     Déplacement : une fois l'orientation mise à jour (ou non), l'objet effectue un déplacement
      *     avec une durée proportionnelle à sa vitesse, définie par `ANIMATION_DURATION / speed`.
      *
      *
@@ -183,14 +183,14 @@ public class BombFoe extends Foe implements Interactor, Interactable {
         if (currentTarget == null) return;
 
         /**
-         * ici on calcule la distance entre deux position
+         * ici on calcule la distance entre deux positions
          */
         Vector v = currentTarget.getPosition().sub(getPosition());
         double deltaX = v.getX();
         double deltaY = v.getY();
 
         /**
-         * ici on determine sa nouvelle orientation avec soit une deplacement horizontal ou vertical a chaque fois
+         * ici on determine sa nouvelle orientation avec à chaque fois un déplacement horizontal ou vertical
          */
         Orientation newOrientation;
         if (Math.abs(deltaX) > Math.abs(deltaY)) {
@@ -207,7 +207,7 @@ public class BombFoe extends Foe implements Interactor, Interactable {
         }
 
         /**
-         * si l'oreintation est la meme alors on accelere
+         * si l'orientation est la même alors on accélère
          */
         if (!orientationChanged) {
             speed = 5;
@@ -225,7 +225,7 @@ public class BombFoe extends Foe implements Interactor, Interactable {
  * en fonction de son état actuel et de son orientation.
  *
  *
- *    État IDLE :Si l'objet est dans l'état "IDLE", il génère une liste contenant
+ *     État IDLE : si l'objet est dans l'état "IDLE", il génère une liste contenant
  *     les 16 cellules discrètes successives dans la direction de son orientation actuelle.
  *     Ces cellules sont calculées en ajoutant successivement le vecteur d'orientation
  *     à partir de la position actuelle.
@@ -233,7 +233,6 @@ public class BombFoe extends Foe implements Interactor, Interactable {
  *     à une seule cellule, située immédiatement devant la position actuelle,
  *     dans la direction de l'orientation.
  *    Autres états : Si l'objet est dans un autre état, il ne renvoie aucune cellule (liste vide).
- *
  */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
@@ -277,7 +276,7 @@ public class BombFoe extends Foe implements Interactor, Interactable {
      * en fonction de son état actuel.
      *
      *
-     *     Si l'état actuel de "BombFoe" est IDLE ouATTACK,
+     *     Si l'état actuel de "BombFoe" est IDLE ou ATTACK,
      *     il passe automatiquement à l'état ATTACK.
      *     Lors de ce changement, l'animation est mise à jour avec l'animation d'état "IDLE".
      *    Le joueur qui interagit devient la nouvelle cible ("currentTarget") de "BombFoe".
