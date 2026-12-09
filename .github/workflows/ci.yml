@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Build
+        run: mvn -B package
+
+      - name: Smoke test (start the game headless for 15 s)
+        run: |
+          sudo apt-get install -y -qq xvfb > /dev/null
+          timeout 15 xvfb-run -a java -jar icoop/target/ICoop-jar-with-dependencies.jar || [ $? -eq 124 ]
